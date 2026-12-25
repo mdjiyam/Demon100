@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "276616632357",
+    "firebase_url": "https://prime-tour-bd1-default-rtdb.firebaseio.com",
+    "project_id": "prime-tour-bd1",
+    "storage_bucket": "prime-tour-bd1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:276616632357:android:91b2ae8fa0e3acfe9c47cc",
+        "android_client_info": {
+          "package_name": "com.jiyam.primetourbd"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXAt2xTxkpbPdB0FbVDiwVti2Rn7jaf70"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:276616632357:android:91b2ae8fa0e3acfe9c47cc",
+        "android_client_info": {
+          "package_name": "com.jiyam.primetourbd.admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXAt2xTxkpbPdB0FbVDiwVti2Rn7jaf70"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

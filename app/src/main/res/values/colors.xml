@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Backgrounds -->
+    <color name="bg_dark">#08080E</color>
+    <color name="bg_dark_card">#141423</color>
+    <color name="bg_dark_card_stroke">#1F1F35</color>
+    <color name="bg_input">#1A1A2E</color>
+    <color name="border_color">#1F2138</color>
+
+    <!-- Brand and Accents -->
+    <color name="primary">#6C63FF</color>
+    <color name="primary_dark">#4A42B3</color>
+    <color name="primary_light">#8C85FF</color>
+
+    <color name="success">#00D4AA</color>
+    <color name="danger">#FF5E7A</color>
+    <color name="warning">#FFD93D</color>
+    <color name="info">#4FC3F7</color>
+    <color name="purple_accent">#C864FF</color>
+
+    <!-- Texts -->
+    <color name="text_main">#FFFFFF</color>
+    <color name="text_muted">#8892B0</color>
+    <color name="text_secondary">#C5CBE0</color>
+
+    <!-- Alpha tints for icon backgrounds -->
+    <color name="tint_primary">#226C63FF</color>
+    <color name="tint_info">#224FC3F7</color>
+    <color name="tint_success">#2200D4AA</color>
+    <color name="tint_danger">#22FF5E7A</color>
+    <color name="tint_warning">#22FFD93D</color>
+    <color name="tint_purple">#22C864FF</color>
+    <color name="tint_red_badge">#FF3B5B</color>
+
+    <!-- General -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+</resources>

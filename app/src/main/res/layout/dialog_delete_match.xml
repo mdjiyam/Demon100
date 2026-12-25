@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dark_card_rounded"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="26dp">
+
+    <!-- Red Trash Icon in Circle -->
+    <FrameLayout
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/bg_delete_icon_circle">
+
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_delete"
+            app:tint="#FF4D67"
+            android:contentDescription="Delete" />
+    </FrameLayout>
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Delete Match?"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- Subtitle Message -->
+    <TextView
+        android:id="@+id/tvDeleteMatchSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:lineSpacingExtra="3dp"
+        android:text="Would you like to refund entry fees (৳0) to all participants before deleting, or delete directly?"
+        android:textColor="#8E92BC"
+        android:textSize="14sp" />
+
+    <!-- Button 1: Refund & Delete -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRefundAndDelete"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="28dp"
+        android:backgroundTint="#6366F1"
+        android:text="REFUND &amp; DELETE"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:cornerRadius="12dp" />
+
+    <!-- Button 1b: Partial refund (% from App Settings) - used by Match delete only -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPartialRefundAndDelete"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#1F2A52"
+        android:text="PARTIAL REFUND &amp; DELETE"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:cornerRadius="12dp"
+        app:strokeColor="#6366F1"
+        app:strokeWidth="1dp" />
+
+    <!-- Button 2: Delete Directly -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDeleteDirectly"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#2A1420"
+        android:text="DELETE DIRECTLY"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:cornerRadius="12dp"
+        app:strokeColor="#5C1D2E"
+        app:strokeWidth="1dp" />
+
+    <!-- Button 3: Cancel -->
+    <TextView
+        android:id="@+id/btnCancelDelete"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="10dp"
+        android:text="CANCEL"
+        android:textColor="#8E92BC"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

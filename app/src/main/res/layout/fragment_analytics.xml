@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp">
+
+        <FrameLayout
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_stat_card">
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sliders"
+                app:tint="@color/warning"
+                android:contentDescription="Analytics" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Analytics Dashboard"
+                android:textColor="@color/text_main"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Owner only · Live totals"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="16dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- BIG TOTALS -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color"
+                app:strokeWidth="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💰 Money Overview"
+                        android:textColor="@color/text_main"
+                        android:textStyle="bold"
+                        android:textSize="16sp" />
+                    <TextView
+                        android:id="@+id/tvAnalyticsMoneyOverview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Loading…"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="4dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- TODAY -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_calendar" app:tint="#4FC3F7" android:contentDescription="Today" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Today" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsToday" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Loading…" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- PENDING -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_rocket" app:tint="#FF7043" android:contentDescription="Pending" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pending Actions" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsPending" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Loading…" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- USERS -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_users" app:tint="@color/info" android:contentDescription="Users" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Users" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsUsers" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- TOTAL USER WIN -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_check_circle" app:tint="#69F0AE" android:contentDescription="User Win" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total User Win" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsUserWin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MATCHES -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_gamepad" app:tint="#FF5252" android:contentDescription="Matches" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Matches" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsMatches" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- CATEGORIES -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_layers" app:tint="#FFC107" android:contentDescription="Categories" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Categories" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsCategories" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ADMINS -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_crown" app:tint="#FFD54F" android:contentDescription="Admins" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Admins" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsAdmins" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- DEPOSIT BONUS -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                                android:src="@drawable/ic_gift" app:tint="#FF8A65" android:contentDescription="Deposit Bonus" />
+                        </FrameLayout>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp"
+                            android:text="Deposit Bonus" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" android:orientation="horizontal">
+                        <TextView android:id="@+id/chipBonus7" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp" android:gravity="center" android:paddingVertical="9dp" android:text="7 Days" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_search_box" />
+                        <TextView android:id="@+id/chipBonus30" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp" android:gravity="center" android:paddingVertical="9dp" android:text="30 Days" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_search_box" />
+                        <TextView android:id="@+id/chipBonus365" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp" android:gravity="center" android:paddingVertical="9dp" android:text="1 Year" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_search_box" />
+                        <TextView android:id="@+id/chipBonusAll" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp" android:gravity="center" android:paddingVertical="9dp" android:text="All" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_search_box" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/tvAnalyticsBonus" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- DEPOSITS -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_wallet" app:tint="@color/success" android:contentDescription="Deposits" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Deposits" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsDeposits" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- WITHDRAWALS -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_money" app:tint="@color/warning" android:contentDescription="Withdrawals" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Withdrawals" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsWithdrawals" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- TOP-UP -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_diamond" app:tint="#E040FB" android:contentDescription="Top-Up" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Top-Up" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsTopup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- PRIZE FLOW -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_money" app:tint="#AED581" android:contentDescription="Prize" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Prize &amp; Money Flow" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsPrize" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- TOP WINNERS -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_user_badge" app:tint="#FFAB40" android:contentDescription="Top" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Top 5 Winners" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsTopWinners" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- APP -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="18dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bg_dark_card"
+                app:strokeColor="@color/border_color" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
+                    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_stat_card">
+                        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center"
+                            android:src="@drawable/ic_build" app:tint="#90CAF9" android:contentDescription="App" />
+                    </FrameLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="App &amp; Notices" android:textColor="@color/text_main" android:textStyle="bold" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvAnalyticsApp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="—" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

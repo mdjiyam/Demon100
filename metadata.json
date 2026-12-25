@@ -1,0 +1,8 @@
+{
+  "name": "Remix Prime Tour BD Admin",
+  "description": "A secure Android admin panel for managing users, matches, deposits, and top-ups via Firebase Realtime Database.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

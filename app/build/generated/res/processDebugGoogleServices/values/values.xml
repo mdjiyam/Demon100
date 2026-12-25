@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firebase_database_url" translatable="false">https://prime-tour-bd1-default-rtdb.firebaseio.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">276616632357</string>
+    <string name="google_api_key" translatable="false">AIzaSyAXAt2xTxkpbPdB0FbVDiwVti2Rn7jaf70</string>
+    <string name="google_app_id" translatable="false">1:276616632357:android:91b2ae8fa0e3acfe9c47cc</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyAXAt2xTxkpbPdB0FbVDiwVti2Rn7jaf70</string>
+    <string name="google_storage_bucket" translatable="false">prime-tour-bd1.firebasestorage.app</string>
+    <string name="project_id" translatable="false">prime-tour-bd1</string>
+</resources>

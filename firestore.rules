@@ -1,0 +1,140 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function adminExists() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function adminData() {
+      return get(/databases/$(database)/documents/admins/$(request.auth.uid)).data;
+    }
+
+    function isActiveAdmin() {
+      return adminExists()
+        && (!('status' in adminData()) || adminData().status == 'active');
+    }
+
+    function isOwner() {
+      return isActiveAdmin()
+        && (adminData().role == 'OWNER'
+            || adminData().role == 'SUPER_ADMIN'
+            || adminData().role == 'owner'
+            || adminData().role == 'Owner');
+    }
+
+    // ---- Admins ----
+    match /admins/{adminId} {
+      allow read: if signedIn() && (request.auth.uid == adminId || isOwner() || isActiveAdmin());
+      allow create, delete: if isOwner();
+      allow update: if isOwner()
+        || (signedIn() && request.auth.uid == adminId);
+    }
+
+    // ---- Users (app users) ----
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update: if signedIn() && (request.auth.uid == userId || isActiveAdmin());
+      allow delete: if isOwner() || isActiveAdmin();
+    }
+
+    // ---- Matches / categories / results ----
+    match /matches/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /categories/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /results/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /payouts/{id} {
+      allow read: if isActiveAdmin();
+      allow write: if isActiveAdmin();
+    }
+
+    // ---- Wallet flows ----
+    match /withdrawals/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if isActiveAdmin();
+    }
+    match /deposits/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if isActiveAdmin();
+    }
+    match /transactions/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if isActiveAdmin();
+    }
+
+    // ---- Shop / topup ----
+    match /topup_packages/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /topupPackages/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /orders/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if isActiveAdmin();
+    }
+
+    // ---- Config ----
+    match /app_settings/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /settings/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /sliders/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /banners/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /support/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /app_update/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+    match /notifications/{id} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+
+    // ---- Signup bonus: one claim per phone (device). Users can only CREATE their claim; only admin can edit/delete ----
+    match /bonus_devices/{deviceId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isActiveAdmin();
+    }
+
+    // Default: signed-in read; admin write
+    match /{document=**} {
+      allow read: if signedIn();
+      allow write: if isActiveAdmin();
+    }
+  }
+}
